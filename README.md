@@ -3,10 +3,10 @@
 
   # Voice chat without the ceremony
 
-  Talk directly through your browsers. Pick a name, see who's online, and start a private audio call.
+  Talk directly through your browsers. Pick a name, see who's online, and start a one-to-one audio call.
 
   [![CI](https://github.com/udaypb/WebRTC-Powered-Voice-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/udaypb/WebRTC-Powered-Voice-chat/actions/workflows/ci.yml)
-  ![Node.js 16.13+](https://img.shields.io/badge/Node.js-16.13%2B-43853d)
+  ![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-43853d)
   ![License: ISC](https://img.shields.io/badge/license-ISC-75e6ca)
   ![WebRTC](https://img.shields.io/badge/audio-WebRTC-86b9ff)
 </div>
@@ -15,7 +15,7 @@
 
 ## Try it in one command
 
-You need **Git, Node.js 16.13+, and npm**. From a terminal, copy and paste this single line (Bash, zsh, or PowerShell 7+):
+You need **Git, Node.js 22+, and npm**. From a terminal, copy and paste this single line (Bash, zsh, or PowerShell 7+):
 
 ```bash
 git clone https://github.com/udaypb/WebRTC-Powered-Voice-chat.git && cd WebRTC-Powered-Voice-chat && npm run launch
@@ -25,6 +25,8 @@ Already cloned it? Run `npm run launch` from the project folder.
 
 Open **[http://localhost:3000](http://localhost:3000)** in two browser tabs. Join each tab with a different name, click **Call** from one, and **Accept** in the other. Allow microphone access when your browser asks.
 
+**MVP scope:** this quickstart demonstrates a one-to-one call on one computer. The repository does not provide a hosted service or a downloadable desktop app. For people on different computers to share a lobby, run one reachable WebRT server behind HTTPS; both people must open that same server URL. Public deployment needs authentication and abuse protection before inviting untrusted users. Group calls are not implemented.
+
 `npm run launch` installs the locked production dependencies and starts the server. Set a different port with `PORT=4000 npm run launch` on macOS/Linux or `$env:PORT=4000; npm run launch` in PowerShell. After the first install, `npm start` starts the server directly.
 
 ## What you get
@@ -32,7 +34,7 @@ Open **[http://localhost:3000](http://localhost:3000)** in two browser tabs. Joi
 | | |
 | --- | --- |
 | **Live lobby** | See connected people and call them with one click. |
-| **Private audio** | WebRTC carries the media between browsers; the server relays signaling only. |
+| **Browser-to-browser audio** | WebRTC carries media directly when a peer connection succeeds; the server relays signaling only. |
 | **Call controls** | Accept, decline, mute, unmute, and hang up. |
 | **No account** | Join with a display name. Nothing is stored in a database. |
 | **Small stack** | Express serves the app; Socket.IO handles presence and signaling. |
@@ -64,11 +66,11 @@ npm test
 npm start
 ```
 
-The test covers page delivery, joining, call signaling, busy calls, and disconnect cleanup. Set `PORT` to change the listening port.
+The automated test covers page delivery, joining, call signaling, busy calls, and disconnect cleanup. It does not simulate microphone capture or verify audible audio. Set `PORT` to change the listening port.
 
 ## Deploying
 
-Run the Node server behind **HTTPS** for public access. Browsers require a secure context for microphone access, although `localhost` is allowed during local development. The included public STUN server helps peers discover routes, but restrictive networks can require a **TURN relay**. This starter does not include TURN credentials or a managed TURN service, so calls across some networks may fail. A public deployment should also add authentication and abuse controls before inviting untrusted users.
+Run one shared Node server behind **HTTPS** for public access, then give both callers its URL. Browsers require a secure context for microphone access, although `localhost` is allowed during local development. The included public STUN server helps peers discover routes, but restrictive networks can require a **TURN relay**. This MVP does not include TURN credentials or a managed TURN service, so calls across some networks may fail. The server currently has no authentication or rate limits; do not expose it to untrusted users as-is.
 
 ## Project layout
 
