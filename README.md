@@ -35,22 +35,24 @@ Open **[http://localhost:3000](http://localhost:3000)** in two browser tabs. Joi
 | **No account** | Join with a display name. Nothing is stored in a database. |
 | **Small stack** | Express serves the app; Socket.IO handles presence and signaling. |
 
-## How it works
+## Direct peer mode: the clever part
+
+WebRT separates **setting up a call** from **carrying the conversation**. The Node server is the meeting point: it shows who's online and passes the small messages browsers need to negotiate a connection. Once a direct path is available, WebRTC sends the audio between the two browsers. The Node server does not carry that audio.
 
 ```mermaid
-sequenceDiagram
-  participant A as Caller
-  participant S as WebRT server
-  participant B as Recipient
-  A->>S: Join lobby + offer
-  S->>B: Incoming call + offer
-  B->>S: Accept + answer
-  S->>A: Answer
-  A-->>B: WebRTC audio
-  B-->>A: WebRTC audio
+flowchart LR
+  A[Caller browser] <-->|Offers, answers, ICE candidates| S[WebRT server<br/>Socket.IO signaling]
+  S <-->|Offers, answers, ICE candidates| B[Recipient browser]
+  A -.->|Find a network path| T[Public STUN server]
+  B -.->|Find a network path| T
+  A <==>|WebRTC audio when directly reachable| B
 ```
 
-The server keeps the online list and relays offers, answers, and ICE candidates. It removes disconnected users and ends their active calls. Audio is not recorded or stored by this app.
+1. Both browsers join the lobby. The server keeps the online list.
+2. The caller sends an **offer** through the server; the recipient accepts and sends an **answer** back. The server also relays **ICE candidates**, which describe possible network paths.
+3. A public **STUN server** helps the browsers discover reachable addresses. If they can connect directly, WebRTC carries the microphone audio between them. Hanging up or disconnecting clears the call and updates the lobby.
+
+This is useful for a small, self-hosted, one-to-one app: the server coordinates calls without handling every second of audio. It does **not** guarantee lower latency or better quality than a mature calling service. Some networks block direct connections; production services usually add a **TURN relay** as a fallback. WebRT has no TURN relay today, so those calls can fail. The app does not record or store audio.
 
 ## Development
 
