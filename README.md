@@ -15,11 +15,13 @@
 
 ## Try it in one command
 
-You need **Node.js 16.13+ and npm**. Clone the repository, then run:
+You need **Git, Node.js 16.13+, and npm**. From a terminal, copy and paste this single line (Bash, zsh, or PowerShell 7+):
 
 ```bash
-npm run launch
+git clone https://github.com/udaypb/WebRTC-Powered-Voice-chat.git && cd WebRTC-Powered-Voice-chat && npm run launch
 ```
+
+Already cloned it? Run `npm run launch` from the project folder.
 
 Open **[http://localhost:3000](http://localhost:3000)** in two browser tabs. Join each tab with a different name, click **Call** from one, and **Accept** in the other. Allow microphone access when your browser asks.
 
