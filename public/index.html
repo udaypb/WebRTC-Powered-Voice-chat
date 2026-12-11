@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101528">
+  <meta name="description" content="A simple, open source, browser-to-browser voice chat.">
+  <title>WebRT — Voice, simply</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="/" aria-label="WebRT home"><span class="brand-icon">◉</span> WebRT</a><span class="tag">OPEN SOURCE VOICE CHAT</span></header>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> READY WHEN YOU ARE</div>
+      <h1>Good conversations<br><em>start here.</em></h1>
+      <p>Join with a name, invite someone online, and talk directly through your browsers.</p>
+    </section>
+    <section class="card" id="join-view" aria-labelledby="join-title">
+      <div class="card-heading"><span class="step">01</span><div><h2 id="join-title">Step into the room</h2><p>No account needed. Just pick a name.</p></div></div>
+      <form id="join-form"><label for="name">Your name</label><div class="input-row"><input id="name" name="name" maxlength="40" autocomplete="nickname" placeholder="What should we call you?" required autofocus><button type="submit" class="primary">Join room <span aria-hidden="true">→</span></button></div></form>
+    </section>
+    <section class="card hidden" id="room-view" aria-labelledby="room-title">
+      <div class="room-header"><div><div class="eyebrow">YOUR ROOM</div><h2 id="room-title">People online <span id="count">0</span></h2><p>Click Call to start a private audio chat.</p></div><div class="you"><span class="avatar" id="avatar">Y</span><span id="my-name"></span></div></div>
+      <div id="people" class="people" aria-live="polite"></div>
+      <div id="call-panel" class="call-panel hidden" aria-live="polite"><div class="call-orb">♫</div><div class="call-copy"><strong id="call-title"></strong><span id="call-status"></span></div><div class="call-actions"><button id="accept" class="primary hidden" type="button">Accept</button><button id="decline" class="secondary hidden" type="button">Decline</button><button id="mute" class="secondary hidden" type="button">Mute</button><button id="hangup" class="danger hidden" type="button">Hang up</button></div></div>
+    </section>
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+    <footer>Peer-to-peer audio · Your microphone stays in your browser · <a href="https://github.com/udaypb/WebRTC-Powered-Voice-chat">View on GitHub ↗</a></footer>
+  </main>
+  <audio id="remote-audio" autoplay></audio>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js" defer></script>
+</body>
+</html>
